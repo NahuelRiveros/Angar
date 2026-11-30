@@ -9,7 +9,7 @@ import { TABLAS_RETIRADAS } from "../../proyecto/tablas_retiradas.js";
 import {
   Sexo, TipoDocumento, TipoPersona, Rol, Modulo,
   Permiso, Persona, PersonaFiscal, RolPermiso, Usuario,
-  UsuarioRol, BannerPromocion,
+  UsuarioRol, BannerPromocion, ErrorServidor,
 } from "../models/index.js";
 
 /**
@@ -106,7 +106,7 @@ async function sincronizar_modelos() {
 
   const MODELOS_COMPARTIDOS = [
     // catálogos sin dependencias externas
-    Sexo, TipoDocumento, TipoPersona, Rol, Modulo, BannerPromocion,
+    Sexo, TipoDocumento, TipoPersona, Rol, Modulo, BannerPromocion, ErrorServidor,
     // nivel 1
     Permiso,       // permiso → modulo
     Persona,       // persona → sexo, tipo_documento, tipo_persona

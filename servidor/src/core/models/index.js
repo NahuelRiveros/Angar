@@ -27,6 +27,7 @@ import { Modulo }          from "./usuario/modulo.js";
 
 // ── sistema/ — banners de la tienda ──────────────────────────────────────────
 import { BannerPromocion }  from "./sistema/banner_promocion.js";
+import { ErrorServidor }    from "./sistema/error_servidor.js";
 
 // Cada entrada es una asociación explícita y unidireccional — igual que antes,
 // solo que ahora es un array de datos en vez de llamadas sueltas. aplicarRelaciones
@@ -77,4 +78,5 @@ export {
   Usuario,
   UsuarioRol,
   BannerPromocion,
+  ErrorServidor,
 };

@@ -9,6 +9,7 @@ import { perfilRouter } from "./usuarios/perfil_router.js";
 import { suscripcionRouter } from "./sistema/suscripcion_router.js";
 import { ubicacionRouter } from "./ubicacion/ubicacion_router.js";
 import { bannerPromocionRouter } from "./sistema/banner_promocion_router.js";
+import { erroresServidorRouter } from "./sistema/errores_servidor_router.js";
 import { verificarSuscripcion } from "../middleware/suscripcion_middleware.js";
 import { suscripcionDelSoftwareActiva } from "../../../../core/suscripcion_software_config.js";
 
@@ -58,6 +59,7 @@ router.use("/perfil", perfilRouter);                  // ← datos propios de qu
 router.use("/permisos", permisosRouter);                // ← roles y permisos del personal
 if (suscripcionDelSoftwareActiva) router.use("/suscripcion", suscripcionRouter); // ← plan del software
 router.use("/ubicacion", ubicacionRouter);            // ← provincia/departamento/localidad (público, sin auth)
+router.use("/sistema/errores", erroresServidorRouter); // ← errores inesperados del servidor (solo Administrador del sistema)
 router.use("/banners", bannerPromocionRouter);        // ← carrusel y cinta de la tienda (GET público, gestión con "Editar banners")
 
 router.use("/upload",    uploadRouter);                 // ← subida genérica de imágenes (Cloudinary)

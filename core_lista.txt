@@ -69,6 +69,8 @@
 !servidor/tests/core_tokens.test.mjs
 !servidor/tests/core_versiones.test.mjs
 !servidor/tests/core_generador.test.mjs
+!servidor/tests/core_errores.test.mjs
+!servidor/tests/core_errores.integration.mjs
 !servidor/tests/core_modulos.integration.mjs
 !servidor/tests/fixtures/modulo_prueba/
 !servidor/tests/catalogo.test.mjs
@@ -81,4 +83,5 @@
 !servidor/tests/stock.integration.mjs
 !frontend/tests/browser/stock.spec.js
 !frontend/tests/browser/kit.spec.js
+!frontend/tests/browser/errores.spec.js
 !servidor/tests/tienda_adaptacion.test.mjs

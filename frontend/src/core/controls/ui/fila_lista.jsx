@@ -7,6 +7,8 @@ import { ChevronRight } from "lucide-react";
  * - `to`: toda la fila lleva a esa dirección (no lleva `acciones`).
  * - `imagen` (dirección) o `icono` (componente de lucide): el recuadro de la izquierda; sin ninguno, no hay.
  * - `subtitulo`, `etiquetas` y `extra`: nodos (texto, <Etiqueta>…).
+ * En el celular angosto, si el título y `extra`/`acciones` no entran juntos, estos bajan a otra línea a la derecha
+ * en vez de apretar el título letra por letra.
  */
 export default function FilaLista({ to, imagen, icono: Icono, titulo, subtitulo, etiquetas, extra, acciones }) {
   const contenido = (
@@ -16,18 +18,18 @@ export default function FilaLista({ to, imagen, icono: Icono, titulo, subtitulo,
           {imagen ? <img src={imagen} alt="" loading="lazy" className="h-full w-full object-contain" /> : <Icono size={24} aria-hidden="true" className="text-slate-400" />}
         </span>
       )}
-      <span className="min-w-0 flex-1">
+      <span className="min-w-0 flex-1 basis-40">
         <span className="block font-semibold text-slate-900">{titulo}</span>
         {subtitulo && <span className="mt-0.5 block text-sm text-slate-600">{subtitulo}</span>}
         {etiquetas && <span className="mt-1 flex flex-wrap gap-1">{etiquetas}</span>}
       </span>
-      {extra && <span className="shrink-0 font-bold tabular-nums text-slate-900">{extra}</span>}
+      {extra && <span className="ml-auto shrink-0 font-bold tabular-nums text-slate-900">{extra}</span>}
     </>
   );
   if (to) {
     return (
       <li>
-        <Link to={to} className="flex items-center gap-3 px-3 py-3 hover:bg-slate-50 sm:px-4">
+        <Link to={to} className="flex flex-wrap items-center gap-3 px-3 py-3 hover:bg-slate-50 sm:px-4">
           {contenido}
           <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-slate-400" />
         </Link>
@@ -35,9 +37,9 @@ export default function FilaLista({ to, imagen, icono: Icono, titulo, subtitulo,
     );
   }
   return (
-    <li className="flex items-center gap-3 px-3 py-3 sm:px-4">
+    <li className="flex flex-wrap items-center gap-3 px-3 py-3 sm:px-4">
       {contenido}
-      {acciones && <span className="flex shrink-0 flex-col gap-2 sm:flex-row">{acciones}</span>}
+      {acciones && <span className="ml-auto flex shrink-0 gap-2">{acciones}</span>}
     </li>
   );
 }

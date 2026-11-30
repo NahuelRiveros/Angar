@@ -10,6 +10,13 @@ se anota arriba de todo con una versión nueva:
 `core_traer` muestra lo que llega entre la versión del proyecto y la de CoreSistem, y repite al final lo que hay que
 hacer a mano.
 
+## 1.3.0 — 2026-11-30
+
+- Errores del servidor: cada error inesperado (500) queda anotado en la tabla `error_servidor` (la crea el arranque)
+  y el Administrador del sistema los ve en Configuración → Errores del servidor (`/panel/errores`). Sin el body ni
+  datos personales, agrupados por huella y hasta 200 (ERR-01 a ERR-05).
+- `FilaLista` en el celular angosto: si el título y el precio o los botones no entran juntos, estos bajan a otra línea.
+
 ## 1.2.0 — 2026-11-30
 
 - Generador de piezas: `node scripts/nuevo.mjs entidad <rubro> <nombre> --crear` arma una lista del panel (modelo,

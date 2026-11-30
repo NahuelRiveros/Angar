@@ -11,6 +11,7 @@ import routes from "./routes/index.js";
 import { env, limpiarValor } from "./configuracion_servidor/env.js";
 import { deploymentConfig } from "../../../proyecto/deployment_config.js";
 import { ErrorApp } from "./services/common/errores.js";
+import { registrarError } from "./services/sistema/errores_servidor_service.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname  = path.dirname(__filename);
@@ -119,7 +120,7 @@ export function createApp() {
 }
 
 /** Convierte cualquier error en { ok: false, codigo, mensaje }. Exportado para los tests de cada módulo. */
-export function manejarErrores(err, _req, res, _next) {
+export function manejarErrores(err, req, res, _next) {
   if (err instanceof ErrorApp) {
     return res.status(err.estado).json({ ok: false, codigo: err.codigo, mensaje: err.message, ...(err.datos !== undefined && { datos: err.datos }) });
   }
@@ -138,6 +139,9 @@ export function manejarErrores(err, _req, res, _next) {
     });
   }
   console.error(err);
+  // ERR-01/02: lo inesperado queda anotado para verlo en el panel, sin hacer esperar la respuesta ni romperla
+  // si la base tampoco anda. En los tests no se anota (no hay base o es una de prueba).
+  if (process.env.NODE_ENV !== "test") registrarError(err, req).catch((e) => console.error("No se pudo anotar el error:", e.message));
   return res.status(500).json({
     ok: false,
     codigo: "ERROR",
