@@ -19,7 +19,16 @@
       "Bash(git log*)",
       "Bash(git add *)",
       "Bash(node scripts/verificar.mjs)",
-      "Bash(node scripts/verificar.mjs --rapido)"
+      "Bash(node scripts/verificar.mjs --rapido)",
+      "Bash(node scripts/verificar.mjs --solo *)",
+      "Bash(node scripts/verificar.mjs --completo)",
+      "Bash(node scripts/mapa.mjs)",
+      "Bash(node scripts/core_estado.mjs)",
+      "Bash(node scripts/core_traer.mjs)",
+      "Bash(node scripts/core_subir.mjs)",
+      "Bash(node scripts/core_subir.mjs --ver)",
+      "Bash(node scripts/nuevo_proyecto.mjs --tipos)",
+      "Bash(node scripts/nuevo_proyecto.mjs --estilos)"
     ],
     "deny": [
       "Read(./.env)",
@@ -34,7 +43,16 @@
       "Read(./**/.env.test)",
       "Read(./DEPLOY-ENV.txt)",
       "Bash(node servidor/scripts/*)",
-      "Bash(node scripts/verificar_env.mjs*)"
+      "Bash(node scripts/verificar_env.mjs*)",
+      "Read(./**/package-lock.json)",
+      "Read(./**/node_modules/**)",
+      "Read(./**/dist/**)",
+      "Read(./**/test-results/**)",
+      "Read(./**/playwright-report/**)",
+      "Read(./**/coverage/**)",
+      "Read(./**/*.min.js)",
+      "Read(./**/*.map)",
+      "Read(./.claude/worktrees/**)"
     ],
     "ask": [
       "Bash(git push*)",

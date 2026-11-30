@@ -28,6 +28,13 @@
   (`docs/specs/core/modulos.md`). Datos propios del rubro en tablas con su prefijo, unidas por id.
 - [COMPLETAR: reglas propias del rubro, o "ver el skill del rubro en .claude/skills/".]
 
+## Gastar pocos tokens (`docs/specs/core/trabajo_con_claude.md`)
+
+- Empezar con `node scripts/mapa.mjs` y la spec o ficha del área, no recorriendo carpetas.
+- Buscar con Grep (con `glob`) antes de abrir archivos; leer por partes los largos.
+- Probar lo tocado con `node scripts/verificar.mjs --solo <servidor|frontend|lint|build>`; el `--completo` al final.
+- Este archivo, corto: el detalle del negocio va a su spec o a un `CLAUDE.md` en la carpeta del rubro.
+
 ## Verificar
 
 - `node scripts/verificar.mjs --rapido` → tests y lint (lo corre el hook pre-commit).

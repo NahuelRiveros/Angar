@@ -7,6 +7,7 @@
 //   node scripts/verificar.mjs --rapido   → tests del servidor y lint (lo usa el hook de git)
 //   node scripts/verificar.mjs --completo → además integración (PostgreSQL local) y Playwright
 //   node scripts/verificar.mjs --detalle  → además muestra la salida completa de lo que falle
+//   node scripts/verificar.mjs --solo servidor → solo los pasos con esa palabra (servidor, frontend, lint, build, navegador)
 
 import { spawn } from "node:child_process";
 import path from "node:path";
@@ -14,6 +15,10 @@ import { fileURLToPath } from "node:url";
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = new Set(process.argv.slice(2));
+// --solo <texto>: solo los pasos cuyo nombre lo contiene (ej. "servidor", "lint", "navegador"). Para revisar lo
+// que se tocó sin correr todo (TOK-03).
+const indiceSolo = process.argv.indexOf("--solo");
+const solo = indiceSolo >= 0 ? (process.argv[indiceSolo + 1] ?? "").toLowerCase() : null;
 
 const PASOS = [
   { nombre: "Tests del servidor", cmd: "npm --prefix servidor test", modos: ["rapido", "normal", "completo"] },
@@ -44,7 +49,12 @@ function correr(cmd) {
 const limpiar = (texto) => texto.replace(/\x1b\[[0-9;]*m/g, "").split(/\r?\n/);
 
 let fallas = 0;
-for (const paso of PASOS.filter((p) => p.modos.includes(modo))) {
+const elegidos = solo !== null ? PASOS.filter((p) => p.nombre.toLowerCase().includes(solo)) : PASOS.filter((p) => p.modos.includes(modo));
+if (!elegidos.length) {
+  console.log(`Ningún paso se llama "${solo}". Los que hay: ${PASOS.map((p) => p.nombre).join(" · ")}.`);
+  process.exit(1);
+}
+for (const paso of elegidos) {
   const { ok, salida, segundos } = await correr(paso.cmd);
   const lineas = limpiar(salida);
   const resumen = [...new Set(lineas.filter((l) => RESUMEN.test(l)).map((l) => l.trim()))].join(" · ");
