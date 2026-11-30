@@ -80,7 +80,10 @@ test("panel de gestión: el equipo ve lo de sus permisos; organizadores y jugado
   const admin = menu(usuario(["admin"]));
   assert.deepEqual(admin.plataforma, ["/admin/suscripciones"]);
   assert.deepEqual(admin.admin, ["/admin/staffManager", "/admin/permisos", "/admin/banners"]);
-  assert.deepEqual(menu(usuario(["super_admin"])), admin);
+  // El super admin ve lo mismo y, además, "Configuración" (grupo del core, solo suyo: vitrina del kit…).
+  const { sistema: _configuracion, ...superAdmin } = menu(usuario(["super_admin"]));
+  assert.deepEqual(superAdmin, admin);
+  assert.equal(admin.sistema, undefined);
   const soporte = menu(usuario(["soporte"], porDefecto("soporte")));
   assert.deepEqual([soporte.plataforma, soporte.admin], [["/admin/suscripciones"], undefined]);
   const editor = menu(usuario(["editor"], ["contenido.editar"]));
