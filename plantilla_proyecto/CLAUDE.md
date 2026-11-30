@@ -10,7 +10,7 @@
 - Trabajo por specs: `docs/specs/README.md`. Cada regla tiene código y aparece en su test. Decisiones de negocio
   (precios, estados, permisos, pagos) → preguntar y anotarlas en la spec.
 - **El core no se edita acá sin subirlo**: lo que se mejore en archivos del core (`core_lista.txt`) se sube con
-  `node scripts/core_subir.mjs`; lo nuevo del core se trae con `node scripts/core_traer.mjs --traer`.
+  `node scripts/core_subir.mjs`, anotado con versión nueva en `CAMBIOS.md`; lo nuevo del core se trae con `node scripts/core_traer.mjs --traer`.
   `node scripts/core_estado.mjs` muestra si está al día. Los `package.json` son de este proyecto.
 - Lo del cliente vive en `proyecto/` y `frontend/src/proyecto/` (marca, colores, estilo, textos, URLs, módulos).
 

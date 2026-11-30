@@ -27,6 +27,8 @@
       "Bash(node scripts/core_traer.mjs)",
       "Bash(node scripts/core_subir.mjs)",
       "Bash(node scripts/core_subir.mjs --ver)",
+      "Bash(node scripts/core_probar.mjs)",
+      "Bash(node scripts/core_probar.mjs --rapido)",
       "Bash(node scripts/nuevo_proyecto.mjs --tipos)",
       "Bash(node scripts/nuevo_proyecto.mjs --estilos)"
     ],

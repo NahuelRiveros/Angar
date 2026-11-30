@@ -49,5 +49,5 @@ for (const area of carpetas("docs/specs")) {
 decir();
 decir("## Comandos");
 decir("- node scripts/verificar.mjs --rapido | --solo servidor|frontend|lint|build · --completo (con base y navegador)");
-decir("- node scripts/core_estado.mjs · core_traer.mjs [--traer] · core_subir.mjs [--subir]");
+decir("- node scripts/core_estado.mjs · core_traer.mjs [--traer] · core_subir.mjs [--subir] · core_probar.mjs (en CoreSistem)");
 console.log(lineas.join("\n"));

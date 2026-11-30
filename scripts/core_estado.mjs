@@ -10,6 +10,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { RAIZ, REPO_CORE, archivosDelCore, fijarPropios, leerLista } from "./core_lista.mjs";
+import { versionDe } from "./core_version.mjs";
 
 const sinGit = (url) => url.replace(/\.git$/, "");
 const correr = (cwd, params, env = {}) => execFileSync("git", ["-c", "core.safecrlf=false", ...params], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], env: { ...process.env, ...env } }).trim();
@@ -39,12 +40,17 @@ function estado(carpeta) {
     fs.rmSync(lista);
     fijarPropios(gitCore, "HEAD");
     const sinSubir = gitCore(["diff", "--cached", "--name-only", "HEAD"]).split("\n").filter(Boolean).length;
+    // VER-04: la versión que tiene el proyecto y, si le faltan cambios, a cuál llegaría.
+    const version = fs.existsSync(path.join(carpeta, "CAMBIOS.md")) ? versionDe(fs.readFileSync(path.join(carpeta, "CAMBIOS.md"), "utf8")) : null;
+    const versionCore = (() => { try { return versionDe(gitCore(["show", "origin/main:CAMBIOS.md"])); } catch { return null; } })();
+    const hacia = versionCore && versionCore !== version ? ` (${version ?? "sin versión"} → ${versionCore})` : "";
+    const nombreConVersion = `${nombre} (core ${version ?? "sin versión"})`;
     const avisos = [
-      faltan && `le faltan ${faltan} cambio(s) de CoreSistem → node scripts/core_traer.mjs --traer`,
+      faltan && `le faltan ${faltan} cambio(s) de CoreSistem${hacia} → node scripts/core_traer.mjs --traer`,
       sinSubir && `tiene ${sinSubir} archivo(s) del core cambiados acá sin subir → node scripts/core_subir.mjs`,
       sinCommitear && `${sinCommitear} archivo(s) del core sin commitear`,
     ].filter(Boolean);
-    return `${nombre}: ${avisos.length ? avisos.join("; ") : "al día"}.`;
+    return `${nombreConVersion}: ${avisos.length ? avisos.join("; ") : "al día"}.`;
   } finally {
     fs.rmSync(indice, { force: true });
   }

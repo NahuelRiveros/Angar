@@ -1,0 +1,20 @@
+# Cambios del core
+
+La versión del core es la primera de esta lista (spec: `docs/specs/core/versiones.md`). Cada cambio que se sube
+se anota arriba de todo con una versión nueva:
+
+- **mayor** (`2.0.0`): el proyecto tiene que tocar algo o se rompe → va con "Hacer en el proyecto:".
+- **menor** (`1.1.0`): agrega algo nuevo; el proyecto sigue andando sin tocar nada.
+- **parche** (`1.0.1`): arregla algo que ya existía.
+
+`core_traer` muestra lo que llega entre la versión del proyecto y la de CoreSistem, y repite al final lo que hay que
+hacer a mano.
+
+## 1.0.0 — 2026-11-30
+
+- Primera versión numerada. Incluye usuarios, permisos y roles, panel de gestión, ayuda, inicio de la tienda y
+  ubicación; los módulos opcionales catálogo, pedidos y stock; el kit de componentes web; las consultas y
+  respuestas reutilizables del servidor; los estilos minimalista, moderno y clásico; los moldes `_scaffold`, los
+  skills genéricos y el trabajo con pocos tokens (`mapa.mjs`, `verificar.mjs --solo`).
+- Versiones del core: este archivo, `core_traer` y `core_estado` muestran la versión, `core_subir` exige una
+  versión nueva y `core_probar` prueba el core en una copia de cada proyecto antes de publicarlo.

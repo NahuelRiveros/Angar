@@ -53,6 +53,9 @@ qué archivos son del core. Solo viajan archivos ya commiteados, y nunca `proyec
 - Si el core tiene mejoras que el proyecto no trajo, `core_subir` avisa y pide traerlas primero.
 - **¿Cómo está cada proyecto?** `node scripts/core_estado.mjs` revisa las carpetas de al lado y dice, sin tocar
   nada, cuál está al día, a cuál le faltan mejoras y cuál tiene cambios del core sin subir.
+- **Versiones** (`docs/specs/core/versiones.md`): cada cambio se anota arriba de todo en `CAMBIOS.md` con su
+  versión (`core_subir` no sube sin una nueva). En CoreSistem, `node scripts/core_probar.mjs` prueba el core en una
+  copia de cada proyecto y `--publicar` lo sube con su etiqueta solo si todos pasan.
 - Los `package.json` son de cada proyecto (COR-22): no se suben ni se traen. Un test avisa si el core usa una
   librería que el proyecto no tiene.
 - En GitHub (`.github/workflows/verificar.yml`), el repo del core se prueba con un proyecto de prueba

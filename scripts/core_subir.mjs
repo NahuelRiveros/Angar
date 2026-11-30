@@ -16,6 +16,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { RAIZ, REPO_CORE, archivosDelCore, fijarPropios } from "./core_lista.mjs";
+import { exigirVersionNueva, validarCambios, versionDe } from "./core_version.mjs";
 
 const GIT_CORE = path.join(RAIZ, ".git-core");
 const args = process.argv.slice(2);
@@ -86,13 +87,22 @@ if (cambios.length) console.log(`Core: ${archivos.length} archivos en total; ${c
 for (const [carpeta, n] of Object.entries(porCarpeta).sort()) console.log(`  ${carpeta.padEnd(32)} A ${n.A}  M ${n.M}  D ${n.D}`);
 if (args.includes("--ver")) console.log(cambios.map((c) => "  " + c).join("\n"));
 
+// VER-06: todo cambio que sube lleva su versión nueva anotada en CAMBIOS.md.
+const textoCambios = fs.existsSync(path.join(RAIZ, "CAMBIOS.md")) ? fs.readFileSync(path.join(RAIZ, "CAMBIOS.md"), "utf8") : "";
+const version = versionDe(textoCambios);
+const versionCore = hayRemoto ? (() => { try { return versionDe(gitCore(["show", "origin/main:CAMBIOS.md"])); } catch { return null; } })() : null;
+const problemaVersion = cambios.length ? exigirVersionNueva(version, versionCore) ?? validarCambios(textoCambios)[0] : null;
+if (problemaVersion) console.log(`\n⚠ ${problemaVersion}`);
+else if (cambios.length) console.log(`\nVersión nueva del core: ${versionCore ?? "sin versión"} → ${version}`);
+
 if (!subir) {
   console.log("\nNo se subió nada. Para subirlo: node scripts/core_subir.mjs --subir");
   process.exit(0);
 }
+if (problemaVersion) process.exit(1);
 
 const origen = git(["rev-parse", "--short", "HEAD"]);
-const mensaje = mensajeIdx >= 0 ? args[mensajeIdx + 1] : `Core actualizado desde DistribuCG (${origen})`;
+const mensaje = mensajeIdx >= 0 ? args[mensajeIdx + 1] : `Core ${version ?? ""} desde ${path.basename(RAIZ)} (${origen})`;
 if (cambios.length) gitCore(["commit", "-q", "-m", mensaje]);
 console.log(gitCore(["push", "-u", "origin", "main"]) || "Subido a CoreSistem.");
 console.log(gitCore(["log", "--oneline", "-1"]));

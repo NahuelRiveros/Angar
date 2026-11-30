@@ -15,6 +15,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { RAIZ, archivosDelCore, fijarPropios } from "./core_lista.mjs";
+import { resumirCambios, tareasPendientes, versionDe } from "./core_version.mjs";
 
 const GIT_CORE = path.join(RAIZ, ".git-core");
 const traer = process.argv.includes("--traer");
@@ -64,6 +65,13 @@ console.log(`Cambios en CoreSistem que este proyecto no tiene (${llegan.length})
 console.log(llegan.map((l) => "  " + l.replace("\t", "  ")).join("\n"));
 console.log(gitCore(["log", "--oneline", "HEAD..origin/main"]).split("\n").map((l) => "  · " + l).join("\n"));
 
+// VER-03: de qué versión a cuál y qué hay que hacer a mano, según el CAMBIOS.md de cada lado.
+const cambiosDe = (ref) => { try { return gitCore(["show", `${ref}:CAMBIOS.md`]); } catch { return ""; } };
+const cambiosCore = cambiosDe("origin/main");
+const versionProyecto = versionDe(cambiosDe("HEAD"));
+const resumen = resumirCambios(cambiosCore, versionProyecto);
+if (resumen.length) console.log("\n" + resumen.join("\n"));
+
 if (!traer) {
   console.log("\nNo se cambió nada. Para traerlos: node scripts/core_traer.mjs --traer");
   process.exit(0);
@@ -93,4 +101,6 @@ try {
 
 const cambiados = git(["status", "--porcelain"]).split("\n").filter(Boolean);
 console.log(`\nListo: ${cambiados.length} archivos de este proyecto cambiaron.`);
+const tareas = tareasPendientes(cambiosCore, versionProyecto);
+if (tareas.length) console.log("⚠ Hacer en este proyecto antes de commitear:\n" + tareas.map((t) => "  - " + t).join("\n"));
 console.log("Ahora: node scripts/verificar.mjs y, si todo pasa, commitear esos archivos en este repo.");
