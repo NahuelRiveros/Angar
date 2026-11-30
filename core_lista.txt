@@ -68,6 +68,7 @@
 !servidor/tests/core_kit.test.mjs
 !servidor/tests/core_tokens.test.mjs
 !servidor/tests/core_versiones.test.mjs
+!servidor/tests/core_generador.test.mjs
 !servidor/tests/core_modulos.integration.mjs
 !servidor/tests/fixtures/modulo_prueba/
 !servidor/tests/catalogo.test.mjs

@@ -10,6 +10,11 @@ se anota arriba de todo con una versión nueva:
 `core_traer` muestra lo que llega entre la versión del proyecto y la de CoreSistem, y repite al final lo que hay que
 hacer a mano.
 
+## 1.2.0 — 2026-11-30
+
+- Generador de piezas: `node scripts/nuevo.mjs entidad <rubro> <nombre> --crear` arma una lista del panel (modelo,
+  esquemas, service, controller, router, test, API, hooks y pantalla con el kit) y dice qué conectar (GEN-01 a GEN-03).
+
 ## 1.1.0 — 2026-11-30
 
 - Vitrina del kit en `/panel/kit` (menú Configuración, solo el Administrador del sistema): cada pieza con datos de
