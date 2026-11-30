@@ -79,4 +79,5 @@
 !servidor/tests/stock.test.mjs
 !servidor/tests/stock.integration.mjs
 !frontend/tests/browser/stock.spec.js
+!frontend/tests/browser/kit.spec.js
 !servidor/tests/tienda_adaptacion.test.mjs

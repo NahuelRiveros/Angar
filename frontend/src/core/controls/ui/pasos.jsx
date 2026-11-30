@@ -16,7 +16,8 @@ export default function Pasos({ pasos, actual, fechas = {} }) {
             <span className={`mx-auto flex h-10 w-10 items-center justify-center rounded-full border-2 ${hecho ? "border-(--kt-teal-700) bg-(--kt-teal-700) text-white" : "border-slate-300 bg-white text-slate-400"}`}>
               {hecho ? <Check size={20} aria-hidden="true" /> : i + 1}
             </span>
-            <span className={`mt-1 block text-sm ${i === indice ? "font-bold" : hecho ? "" : "text-(--kt-ink-soft)"}`}>{paso.texto}</span>
+            {/* En el celular angosto, cuatro pasos en negrita no entran: letra más chica y, si hace falta, guion. */}
+            <span className={`mt-1 block text-xs hyphens-auto sm:text-sm ${i === indice ? "font-bold" : hecho ? "" : "text-(--kt-ink-soft)"}`}>{paso.texto}</span>
             {hecho && fechas[paso.clave] && <span className="block text-xs text-(--kt-ink-soft)">{formatearFechaHora(fechas[paso.clave])}</span>}
           </li>
         );

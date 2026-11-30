@@ -11,6 +11,8 @@ se agrega al kit; si es de un solo negocio, queda en su rubro.
 
 ## Dónde está
 
+- **Vitrina:** `/panel/kit` (solo el Administrador del sistema) muestra cada pieza con datos de ejemplo, su código y
+  cómo se ve en cada estilo. Antes de armar una pantalla, mirar ahí qué pieza sirve.
 - Componentes: `frontend/src/core/controls/ui/`
 - Funciones: `frontend/src/core/utils/` (`dinero.js`, `whatsapp.js`, `errores.js`, `formatear_fecha.js`)
 - Hooks: `frontend/src/core/hooks/` (`use_filtros_url.js`)
@@ -81,6 +83,7 @@ se agrega al kit; si es de un solo negocio, queda en su rubro.
 | KIT-03 | Botones: base, tamaño y variante no repiten propiedades de Tailwind (sin clases que compitan). | ✅ |
 | KIT-04 | Un componente del kit no se borra mientras algún proyecto lo use (antes de borrar, revisar los proyectos). | ✅ (se borró solo `tree_view`, sin uso) |
 | KIT-06 | Formularios, listados, filtros con cantidad, selección de opciones, confirmación con motivo y pasos usan `Formulario`, `FilaLista`, `Pestanas`, `SelectorOpciones`, `ConfirmarConMotivo` y `Pasos` (catálogo, pedidos y stock ya los usan). | ✅ |
+| KIT-07 | La vitrina `/panel/kit` muestra cada pieza de esta ficha (salvo `ImageUploadField`, que sube fotos de verdad), solo al Administrador del sistema, sin llamar a la API; el selector de estilo prueba los estilos y al salir deja el del proyecto. | ✅ `core_kit.test.mjs`, `kit.spec.js` |
 | KIT-05 | Un test frena colores y botones escritos a mano en pantallas nuevas. | 🚧 con los estilos (`estilos.md`) |
 
 Los proyectos actuales (DistribuCG, MiPadel, Stilos, gissiMoto) conservan sus piezas propias: pasarlos al kit es

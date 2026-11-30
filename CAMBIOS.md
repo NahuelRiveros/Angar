@@ -10,6 +10,13 @@ se anota arriba de todo con una versión nueva:
 `core_traer` muestra lo que llega entre la versión del proyecto y la de CoreSistem, y repite al final lo que hay que
 hacer a mano.
 
+## 1.1.0 — 2026-11-30
+
+- Vitrina del kit en `/panel/kit` (menú Configuración, solo el Administrador del sistema): cada pieza con datos de
+  ejemplo, su código y un selector para probar los estilos minimalista, moderno y clásico (KIT-07).
+- `Pasos` entra en el celular angosto: letra más chica y guion si una palabra no entra.
+- `aplicarEstilo` (`controls/config/aplicar_estilo.js`): la misma forma de aplicar un estilo en el arranque y en la vitrina.
+
 ## 1.0.0 — 2026-11-30
 
 - Primera versión numerada. Incluye usuarios, permisos y roles, panel de gestión, ayuda, inicio de la tienda y

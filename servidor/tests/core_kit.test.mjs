@@ -42,3 +42,17 @@ test("KIT-05: los links de WhatsApp salen de linkWhatsapp y los precios de forma
   assert.deepEqual(buscar(/wa\.me\//, { donde: ["utils/whatsapp.js"] }), []);
   assert.deepEqual(buscar(/style: *"currency"|minimumFractionDigits/, { donde: ["utils/dinero.js"] }), []);
 });
+
+test("KIT-07: la vitrina (/panel/kit) muestra cada pieza de la ficha, solo para el Administrador del sistema", () => {
+  const ficha = readFileSync(path.join(raiz, "docs/specs/core/componentes.md"), "utf8");
+  const vitrina = readFileSync(path.join(CORE_WEB, "modules/kit/kit_page.jsx"), "utf8");
+  // Sube a Cloudinary de verdad: no se prueba en una vitrina.
+  const fuera = ["ImageUploadField"];
+  const piezas = [...new Set([...ficha.matchAll(/^\| `([A-Z]\w+)`(?:, `([A-Z]\w+)`)*/gm)].flatMap((m) => m[0].match(/`[A-Z]\w+`/g).map((n) => n.slice(1, -1))))];
+  assert.ok(piezas.length >= 25, `la ficha nombra las piezas (${piezas.length})`);
+  const faltan = piezas.filter((p) => !fuera.includes(p) && !vitrina.includes(`<${p}`));
+  assert.deepEqual(faltan, [], "piezas de componentes.md que no están en la vitrina");
+  const rutas = readFileSync(path.join(CORE_WEB, "app/routes/panel.routes.jsx"), "utf8");
+  assert.match(rutas, /path: "\/panel\/kit", element: protegida\(<KitPage \/>, \["super_admin"\]\)/);
+  assert.doesNotMatch(vitrina, /\/api\/|useQuery|axios/, "la vitrina no llama a la API");
+});
